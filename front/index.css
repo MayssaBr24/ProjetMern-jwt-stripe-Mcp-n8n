@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+    /* --- NOUVELLE ANIMATION : CINEMATIC DRIFT --- */
+    /* Combine un zoom plus fort et un déplacement latéral */
+    @keyframes cinematicDrift {
+        0% {
+            transform: scale(1) translate(0%, 0%);
+            filter: brightness(1);
+        }
+        100% {
+            transform: scale(1.25) translate(-3%, 1%); /* Zoom 25% + Panoramique */
+            filter: brightness(1.1); /* Léger flash lumineux */
+        }
+    }
+
+    .animate-cinematicDrift {
+        /* Durée réduite à 15s pour que le mouvement soit bien visible */
+        animation: cinematicDrift 15s ease-in-out infinite alternate !important;
+        will-change: transform, filter; /* Optimisation pour éviter les saccades */
+    }
+
+    /* --- AUTRES ANIMATIONS (Fade, Pop) --- */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fadeIn {
+        animation: fadeIn 0.5s ease-out forwards !important;
+    }
+
+    @keyframes popIn {
+        0% { opacity: 0; transform: scale(0.95); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+
+    .animate-popIn {
+        animation: popIn 0.3s cubic-bezier(0.26, 0.53, 0.74, 1.48) forwards !important;
+    }
+}
